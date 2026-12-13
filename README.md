@@ -16,6 +16,7 @@ What is associated with higher insurance charges, and how sure are we?
 
 - **Excel:** open `excel/insurance_day_3.xlsx` and read `reports/p1_one_pager.md`.
 - **Python:** `pip install -r requirements.txt`, then open `notebooks/02_clean_eda.ipynb` in Jupyter and run Kernel → Restart & Run All. The notebook reads `data/raw/insurance.csv` into a working copy; the raw file is never overwritten, and the cleaned data exists only in the notebook's memory (no clean file is written).
+- **SQL (SQLite):** run `python3 sql/load_sqlite.py` to rebuild `data/warehouse/insurance.sqlite` from `sql/00_schema.sql` and the CSV, then run `sqlite3 data/warehouse/insurance.sqlite < sql/02_analysis.sql`.
 
 ## Findings
 
@@ -34,6 +35,10 @@ excel/insurance_day_2.xlsx      earlier Excel version
 notebooks/02_clean_eda.ipynb    Python load, clean (drop duplicate), EDA plots, summary table and correlation (matplotlib + seaborn)
 reports/p1_one_pager.md         Excel one-page write-up
 requirements.txt                pinned Python packages
+sql/00_schema.sql               SQLite normalised schema (region, risk_profile, policy) and lookup seeds
+sql/01_load_notes.md            SQLite rebuild steps, mapping rules, and row-count checks
+sql/02_analysis.sql             SQLite queries (WHERE/GROUP BY, 3-table JOIN, subquery, view)
+sql/load_sqlite.py              Python stdlib script to rebuild data/warehouse/insurance.sqlite
 ```
 
 ## Limits
